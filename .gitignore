@@ -1,0 +1,10 @@
+# Python & Django files
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+venv/
+.venv/
+.vscode/
+.idea/
+*.log

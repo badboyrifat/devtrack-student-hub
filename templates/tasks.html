@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0">Study Planner</h2>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">+ Add New Task</a>
+    </div>
+
+    <div class="card shadow-sm border-0 bg-white">
+        <div class="table-responsive p-3">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td><strong {% if task.is_done %}style="text-decoration: line-through;"{% endif %}>{{ task.title }}</strong></td>
+                        <td>{{ task.due_date }}</td>
+                        <td><span class="badge {% if task.priority == 'High' %}bg-danger{% else %}bg-info{% endif %}">{{ task.priority }}</span></td>
+                        <td>{% if task.is_done %}<span class="badge bg-success">Done</span>{% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}</td>
+                        <td class="text-center">
+                            <a href="{% url 'task_toggle' task.id %}" class="btn btn-sm btn-outline-success">Toggle Status</a>
+                            <a href="{% url 'task_delete' task.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No study tasks found. Start by adding one!</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
